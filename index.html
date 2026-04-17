@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+
+<script src="firebase.js"></script>
+
+<style>
+body {
+  background: #0d47a1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: Arial;
+  margin: 0;
+}
+
+.box {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  width: 250px;
+  text-align: center;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  box-sizing: border-box;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-login {
+  background: #1976d2;
+  color: white;
+}
+
+.btn-register {
+  background: #43a047;
+  color: white;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+  <h2>Login</h2>
+
+  <input type="email" id="email" placeholder="Email">
+  <input type="password" id="senha" placeholder="Senha">
+
+  <button class="btn-login" onclick="login()">Entrar</button>
+  <button class="btn-register" onclick="register()">Criar Conta</button>
+</div>
+
+<script>
+function login(){
+  const email = document.getElementById("email").value;
+  const senha = document.getElementById("senha").value;
+
+  firebase.auth().signInWithEmailAndPassword(email, senha)
+  .then(()=>{
+    window.location.href = "app.html";
+  })
+  .catch(e=>alert(e.message));
+}
+
+function register(){
+  const email = document.getElementById("email").value;
+  const senha = document.getElementById("senha").value;
+
+  firebase.auth().createUserWithEmailAndPassword(email, senha)
+  .then(()=>{
+    alert("Conta criada!");
+  })
+  .catch(e=>alert(e.message));
+}
+</script>
+
+</body>
+</html>
