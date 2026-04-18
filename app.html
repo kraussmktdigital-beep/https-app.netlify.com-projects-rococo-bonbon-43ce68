@@ -15,9 +15,11 @@ body {
   text-align: center;
   margin-top: 100px;
 }
+
 button {
   padding: 10px 20px;
   margin-top: 20px;
+  display: none; /* 🔥 começa escondido */
 }
 </style>
 
@@ -25,20 +27,25 @@ button {
 
 <body>
 
-<h1 id="status">Carregando...</h1>
+<h1 id="status">Verificando login...</h1>
 
-<button onclick="logout()">Sair</button>
+<button id="btnSair" onclick="logout()">Sair</button>
 
 <script>
 
-// 🔐 PROTEÇÃO DA PÁGINA
+const status = document.getElementById("status");
+const btnSair = document.getElementById("btnSair");
+
+// 🔐 PROTEÇÃO REAL
 firebase.auth().onAuthStateChanged((user) => {
+
   if (user) {
-    document.getElementById("status").innerText =
-      "🔒 Sistema Protegido - " + user.email;
+    status.innerText = "🔒 Sistema Protegido - " + user.email;
+    btnSair.style.display = "inline-block"; // mostra botão só logado
   } else {
     window.location.href = "index.html";
   }
+
 });
 
 // 🚪 LOGOUT
